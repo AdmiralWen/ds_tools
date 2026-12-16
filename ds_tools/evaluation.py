@@ -9,6 +9,7 @@ plot_confusion_matrix: Plots the confusion matrix heatmap given the true and pre
 gini: Computes the raw or normalized Gini coefficient given the true and predicted labels.
 gini_plot: Plots the Gini Lorenz curve given the true and predicted labels.
 single_lift_plot: Plots a single-lift chart for a given set of actual, predicted, and weight values.
+double_lift_plot: Plots a double-lift chart for a given set of actual, predicted1, predicted2, and weight values.
 rf_feature_importance: Plots the feature importance graph for random forest models.
 """
 
@@ -279,7 +280,7 @@ def single_lift_plot(ax, actual, predicted, weight = None, quantiles = 10,
     lift_df_sum['Predicted'] = lift_df_sum['predicted_raw']/lift_df_sum['weight']
 
     melt_vars = ['quantile', 'weight', 'Actual', 'Predicted']
-    lift_df_sum2 = lift_df_sum[melt_vars].melt(id_vars = ['quantile', 'weight'], var_name = ['actual_pred'], value_name = 'ratio')
+    lift_df_sum2 = lift_df_sum[melt_vars].melt(id_vars = ['quantile', 'weight'], var_name = 'actual_pred', value_name = 'ratio')
 
     # Lift lines plot:
     sns.lineplot(ax = ax, data = lift_df_sum2, x = 'quantile', y = 'ratio', hue = 'actual_pred', palette = sns.color_palette(['darkred', 'darkgreen']))
@@ -290,7 +291,8 @@ def single_lift_plot(ax, actual, predicted, weight = None, quantiles = 10,
     ax2.set_ylim(0, max(lift_df_sum['weight'])*y_axis2_scale)
 
     # Graph options:
-    ax.set_xticklabels([i+1 for i in range(quantiles)])
+    ax.set_xticks(range(quantiles))
+    ax.set_xticklabels(range(1, quantiles + 1))
     ax.legend(title = None)
 
     # Graph and axes titles:
@@ -340,7 +342,7 @@ def double_lift_plot(ax, actual, predicted1, predicted2, weight = None, quantile
     >> r = np.array([round(random.random(), 1) for i in range(30)])
 
     >> fig, ax = plt.subplots(figsize = (6, 6))
-    >> single_lift_plot(ax, actual = t, predicted1 = r, predicted2 = p, weight = w, title = 'Example Plot - Simulated against Random')
+    >> double_lift_plot(ax, actual = t, predicted1 = r, predicted2 = p, weight = w, title = 'Example Plot - Simulated against Random')
     >> plt.show()
     '''
 
@@ -360,7 +362,7 @@ def double_lift_plot(ax, actual, predicted1, predicted2, weight = None, quantile
     lift_df_sum['Predicted2'] = lift_df_sum['predicted2_raw']/lift_df_sum['weight']
 
     melt_vars = ['quantile', 'weight', 'Actual', 'Predicted1', 'Predicted2']
-    lift_df_sum2 = lift_df_sum[melt_vars].melt(id_vars = ['quantile', 'weight'], var_name = ['actual_pred'], value_name = 'ratio')
+    lift_df_sum2 = lift_df_sum[melt_vars].melt(id_vars = ['quantile', 'weight'], var_name = 'actual_pred', value_name = 'ratio')
 
     # Lift lines plot:
     sns.lineplot(ax = ax, data = lift_df_sum2, x = 'quantile', y = 'ratio', hue = 'actual_pred', palette = sns.color_palette(['darkred', 'limegreen', 'teal']))
@@ -371,7 +373,8 @@ def double_lift_plot(ax, actual, predicted1, predicted2, weight = None, quantile
     ax2.set_ylim(0, max(lift_df_sum['weight'])*y_axis2_scale)
 
     # Graph options:
-    ax.set_xticklabels([i+1 for i in range(quantiles)])
+    ax.set_xticks(range(quantiles))
+    ax.set_xticklabels(range(1, quantiles + 1))
     ax.legend(title = None)
 
     # Graph and axes titles:

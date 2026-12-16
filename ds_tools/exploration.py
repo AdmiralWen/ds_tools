@@ -432,7 +432,7 @@ def weighted_quantile(dataframe, var, weight = None, n = 10):
     else:
         tmp_df = dataframe.sort_values(var, ascending = True, inplace = False)
         cum_sum = tmp_df[weight].cumsum()
-        cutoff = float(cum_sum[-1:])/n
+        cutoff = float(cum_sum.iloc[-1])/n
         quantile = cum_sum/cutoff
         quantile[-1:] = n-1
         return quantile.map(int).reindex(dataframe.index)
