@@ -153,7 +153,7 @@ def gini(actual, predicted, weight = None, normalize = True):
     '''
 
     if normalize:
-        return _gini_raw(actual, predicted, weight)/_gini_raw(actual, actual, weight)
+        return _gini_raw(actual, predicted, weight)/_gini_raw(actual, actual/weight, weight)
     else:
         return _gini_raw(actual, predicted, weight)
 
