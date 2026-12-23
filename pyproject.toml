@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ds_tools"
+description = "A python library for data science tasks."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Brandon Wen" }]
+dynamic = ["version"]
+dependencies = ["numpy", "pandas", "matplotlib", "seaborn", "scikit-learn"]
+
+[project.urls]
+Homepage = "https://github.com/AdmiralWen/ds_tools"
+
+[tool.setuptools]
+packages = ["ds_tools"]
+
+[tool.setuptools.dynamic]
+version = { attr = "ds_tools._version.__version__" }
