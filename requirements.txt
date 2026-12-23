@@ -4,5 +4,4 @@ numpy
 pandas
 matplotlib
 seaborn
-sklearn
-itertools
+scikit-learn
